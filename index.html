@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsultan Pertanahan — Solusi Tuntas Legalitas Pertanahan & Perizinan Usaha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:#FAFAF5;color:#1A1A1A;overflow-x:hidden}
+
+/* ── CSS VARIABLES ───────────────────────────────────────── */
+:root{
+  --green:      #1B5E20;
+  --green-mid:  #2E7D32;
+  --green-light:#4CAF50;
+  --green-pale: #E8F5E9;
+  --brown:      #4E342E;
+  --brown-mid:  #6D4C41;
+  --gold:       #C8973A;
+  --gold-light: #E8B96A;
+  --gold-pale:  #FDF3DC;
+  --cream:      #FAFAF5;
+  --dark:       #111814;
+  --text:       #1A1A1A;
+  --muted:      #666660;
+  --divider:    #E0DDD5;
+  --shadow:     0 20px 60px rgba(27,94,32,.12);
+  --shadow-sm:  0 4px 20px rgba(27,94,32,.08);
+  --radius:     16px;
+  --radius-sm:  8px;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f0ede5}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────── */
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.15}
+.serif{font-family:'Playfair Display',serif}
+
+/* ── UTILITY ─────────────────────────────────────────────── */
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.text-gold{color:var(--gold)}
+.text-green{color:var(--green)}
+.text-muted{color:var(--muted)}
+
+/* ── ANIMATIONS ──────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes countUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,151,58,.4)}50%{box-shadow:0 0 0 12px rgba(200,151,58,0)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ── NAVBAR ──────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 24px;
+  transition:all .4s ease;
+}
+nav.scrolled{
+  background:rgba(250,250,245,.96);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--divider);
+  box-shadow:0 2px 20px rgba(27,94,32,.08);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+}
+.nav-logo-img{
+  width:44px;height:44px;object-fit:contain;
+  filter:drop-shadow(0 2px 8px rgba(27,94,32,.2));
+}
+.nav-logo-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;font-weight:700;
+  color:var(--green);line-height:1.1;
+}
+.nav-logo-text span{color:var(--gold)}
+.nav-logo-sub{font-family:'DM Sans',sans-serif;font-size:.65rem;color:var(--muted);font-weight:400;letter-spacing:.5px;display:block}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{
+  font-size:.9rem;font-weight:500;color:var(--text);
+  text-decoration:none;transition:color .3s;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;
+  background:var(--gold);transition:width .3s;
+}
+.nav-links a:hover{color:var(--green)}
+.nav-links a:hover::after{width:100%}
+nav.scrolled .nav-logo-text{color:var(--green)}
+.nav-cta{
+  background:var(--green);color:#fff;
+  font-size:.85rem;font-weight:600;
+  padding:10px 22px;border-radius:50px;
+  text-decoration:none;transition:all .3s;
+  white-space:nowrap;
+  animation:pulse 2.5s infinite;
+}
+.nav-cta:hover{background:var(--green-mid);transform:translateY(-1px);box-shadow:0 8px 24px rgba(27,94,32,.3)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s;border-radius:2px}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 50%,rgba(27,94,32,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 30%,rgba(200,151,58,.07) 0%,transparent 60%),
+    var(--cream);
+  display:flex;align-items:center;
+  padding:120px 24px 80px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 1px 1px,rgba(27,94,32,.06) 1px,transparent 0);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold-pale);border:1px solid rgba(200,151,58,.3);
+  padding:6px 16px;border-radius:50px;
+  font-size:.78rem;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:24px;
+  animation:fadeIn .8s ease both;
+}
+.hero-badge::before{content:'✦';animation:float 3s ease-in-out infinite}
+.hero h1{
+  font-size:clamp(2.4rem,4.5vw,4rem);font-weight:900;
+  line-height:1.1;margin-bottom:20px;
+  animation:fadeUp .9s ease .15s both;
+}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-desc{
+  font-size:1.05rem;color:var(--muted);line-height:1.75;
+  margin-bottom:36px;max-width:500px;
+  animation:fadeUp .9s ease .3s both;
+}
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .9s ease .45s both;
+}
+.btn-primary{
+  background:var(--green);color:#fff;
+  font-weight:600;font-size:.95rem;
+  padding:14px 32px;border-radius:50px;border:none;
+  text-decoration:none;cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--green-mid);transform:translateY(-2px);box-shadow:0 12px 36px rgba(27,94,32,.3)}
+.btn-outline{
+  background:transparent;color:var(--green);
+  font-weight:600;font-size:.95rem;
+  padding:14px 32px;border-radius:50px;
+  border:2px solid var(--green);
+  text-decoration:none;cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{background:var(--green-pale);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:32px;margin-top:48px;padding-top:32px;
+  border-top:1px solid var(--divider);flex-wrap:wrap;
+  animation:fadeUp .9s ease .6s both;
+}
+.stat-item{text-align:left}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;color:var(--green);
+  display:block;line-height:1;
+}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:4px;letter-spacing:.5px}
+
+/* Hero visual */
+.hero-visual{
+  position:relative;
+  animation:scaleIn 1s ease .3s both;
+}
+.hero-card-main{
+  background:#fff;border-radius:24px;
+  padding:32px;
+  box-shadow:0 32px 80px rgba(27,94,32,.15),0 8px 24px rgba(27,94,32,.08);
+  border:1px solid rgba(27,94,32,.08);
+  position:relative;overflow:hidden;
+}
+.hero-card-main::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--green),var(--gold));
+}
+.hero-logo-big{
+  width:100px;height:100px;object-fit:contain;
+  margin:0 auto 20px;display:block;
+}
+.hero-card-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:700;color:var(--green);
+  text-align:center;margin-bottom:4px;
+}
+.hero-card-sub{font-size:.8rem;color:var(--muted);text-align:center;margin-bottom:24px}
+.service-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pill{
+  background:var(--green-pale);color:var(--green);
+  font-size:.78rem;font-weight:600;
+  padding:6px 14px;border-radius:50px;
+  border:1px solid rgba(27,94,32,.15);
+}
+.pill.gold{background:var(--gold-pale);color:var(--brown);border-color:rgba(200,151,58,.2)}
+
+.hero-card-float{
+  position:absolute;background:#fff;border-radius:14px;
+  padding:14px 18px;box-shadow:var(--shadow-sm);
+  border:1px solid var(--divider);
+  font-size:.82rem;font-weight:600;color:var(--green);
+  display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+}
+.hero-card-float.f1{top:-20px;right:-20px;animation:float 4s ease-in-out infinite}
+.hero-card-float.f2{bottom:20px;left:-30px;animation:float 4s ease-in-out 1.5s infinite}
+.hero-card-float .dot{width:8px;height:8px;border-radius:50%;background:var(--green-light)}
+
+/* ── SECTION LABEL ───────────────────────────────────────── */
+.section-label{
+  font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';display:block;width:24px;height:1.5px;background:var(--gold)}
+.section-title{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:700;margin-bottom:12px;line-height:1.2}
+.section-desc{color:var(--muted);max-width:540px;line-height:1.75;font-size:.97rem}
+
+/* ── LAYANAN ─────────────────────────────────────────────── */
+.layanan-section{padding:100px 24px;background:#fff;position:relative}
+.layanan-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--divider),transparent);
+}
+.layanan-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;margin-top:52px;
+}
+.layanan-card{
+  background:var(--cream);border:1px solid var(--divider);
+  border-radius:var(--radius);padding:32px;
+  transition:all .4s ease;cursor:default;
+  position:relative;overflow:hidden;
+}
+.layanan-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green),var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s ease;
+}
+.layanan-card:hover{
+  transform:translateY(-6px);border-color:rgba(27,94,32,.2);
+  box-shadow:var(--shadow);background:#fff;
+}
+.layanan-card:hover::after{transform:scaleX(1)}
+.layanan-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:var(--green-pale);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:20px;
+  transition:all .4s;
+}
+.layanan-card:hover .layanan-icon{background:var(--green);transform:scale(1.1)}
+.layanan-card h3{font-size:1.1rem;font-weight:700;margin-bottom:10px;color:var(--dark)}
+.layanan-card p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.layanan-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.layanan-list li{
+  font-size:.82rem;color:var(--text);padding-left:16px;position:relative;
+}
+.layanan-list li::before{
+  content:'▸';position:absolute;left:0;color:var(--gold);font-size:.7rem;top:1px;
+}
+
+/* ── KEUNGGULAN ──────────────────────────────────────────── */
+.keunggulan-section{
+  padding:100px 24px;
+  background:linear-gradient(135deg,var(--green) 0%,#0D3B10 100%);
+  position:relative;overflow:hidden;
+}
+.keunggulan-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 2px 2px,rgba(255,255,255,.04) 1px,transparent 0);
+  background-size:40px 40px;
+}
+.keunggulan-inner{position:relative}
+.keunggulan-section .section-label{color:var(--gold-light)}
+.keunggulan-section .section-title{color:#fff}
+.keunggulan-section .section-desc{color:rgba(255,255,255,.65)}
+.keunggulan-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;margin-top:52px;
+}
+.keunggulan-item{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius);padding:28px;
+  transition:all .3s;
+}
+.keunggulan-item:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.keunggulan-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;font-weight:900;color:var(--gold);
+  opacity:.4;line-height:1;margin-bottom:12px;
+}
+.keunggulan-item h4{font-size:1rem;font-weight:600;color:#fff;margin-bottom:8px}
+.keunggulan-item p{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.7}
+
+/* ── TIM ─────────────────────────────────────────────────── */
+.tim-section{padding:100px 24px;background:var(--cream)}
+.tim-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:32px;margin-top:52px;
+}
+.tim-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--divider);
+  box-shadow:var(--shadow-sm);transition:all .4s;
+}
+.tim-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.tim-card-header{
+  background:linear-gradient(135deg,var(--green),var(--green-mid));
+  padding:28px 28px 20px;position:relative;overflow:hidden;
+}
+.tim-card-header::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.tim-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin-bottom:14px;
+  border:2px solid rgba(255,255,255,.2);
+}
+.tim-name{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:4px}
+.tim-role{font-size:.78rem;color:var(--gold-light);font-weight:500;letter-spacing:.3px}
+.tim-years{
+  display:inline-block;margin-top:10px;
+  background:rgba(200,151,58,.2);
+  color:var(--gold-light);font-size:.72rem;font-weight:600;
+  padding:4px 12px;border-radius:50px;letter-spacing:.5px;
+}
+.tim-card-body{padding:24px 28px}
+.tim-tagline{
+  font-style:italic;color:var(--gold);font-size:.88rem;
+  line-height:1.5;margin-bottom:16px;
+  border-left:2px solid var(--gold);padding-left:12px;
+}
+.tim-skills{display:flex;flex-direction:column;gap:8px}
+.tim-skill{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:.83rem;color:var(--text);line-height:1.5;
+}
+.tim-skill::before{
+  content:'✦';color:var(--gold);font-size:.65rem;
+  flex-shrink:0;margin-top:3px;
+}
+
+/* ── PROSES ──────────────────────────────────────────────── */
+.proses-section{
+  padding:100px 24px;background:#fff;
+  border-top:1px solid var(--divider);
+}
+.proses-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:0;margin-top:52px;position:relative;
+}
+.proses-grid::before{
+  content:'';position:absolute;
+  top:38px;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.proses-step{text-align:center;padding:0 16px}
+.proses-num{
+  width:76px;height:76px;border-radius:50%;
+  background:#fff;border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.5rem;
+  font-weight:700;color:var(--green);
+  margin:0 auto 20px;position:relative;z-index:1;
+  box-shadow:0 4px 16px rgba(200,151,58,.2);
+  transition:all .3s;
+}
+.proses-step:hover .proses-num{background:var(--green);color:#fff;border-color:var(--green)}
+.proses-step h4{font-size:.95rem;font-weight:700;margin-bottom:8px;color:var(--dark)}
+.proses-step p{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* ── KLIEN ───────────────────────────────────────────────── */
+.klien-section{
+  padding:80px 24px;
+  background:var(--gold-pale);
+  border-top:1px solid rgba(200,151,58,.15);
+}
+.klien-scroll{
+  overflow:hidden;margin-top:40px;position:relative;
+}
+.klien-scroll::before,.klien-scroll::after{
+  content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;
+}
+.klien-scroll::before{left:0;background:linear-gradient(90deg,var(--gold-pale),transparent)}
+.klien-scroll::after{right:0;background:linear-gradient(-90deg,var(--gold-pale),transparent)}
+.klien-track{
+  display:flex;gap:20px;
+  animation:scroll 25s linear infinite;
+  width:max-content;
+}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.klien-chip{
+  background:#fff;border:1px solid rgba(200,151,58,.2);
+  border-radius:50px;padding:10px 22px;
+  font-size:.85rem;font-weight:600;color:var(--brown);
+  white-space:nowrap;flex-shrink:0;
+  box-shadow:0 2px 12px rgba(200,151,58,.1);
+}
+
+/* ── KONTAK ──────────────────────────────────────────────── */
+.kontak-section{
+  padding:100px 24px;
+  background:linear-gradient(160deg,var(--dark) 0%,#0A2010 100%);
+  position:relative;overflow:hidden;
+}
+.kontak-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 2px 2px,rgba(200,151,58,.05) 1px,transparent 0);
+  background-size:40px 40px;
+}
+.kontak-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.kontak-section .section-label{color:var(--gold)}
+.kontak-section .section-title{color:#fff;font-size:clamp(1.8rem,3.5vw,3rem)}
+.kontak-section .section-desc{color:rgba(255,255,255,.55)}
+.kontak-cards{display:flex;flex-direction:column;gap:16px;margin-top:36px}
+.kontak-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:20px 24px;
+  display:flex;align-items:flex-start;gap:16px;
+  transition:all .3s;
+}
+.kontak-card:hover{background:rgba(255,255,255,.1);transform:translateX(4px)}
+.kontak-card-icon{
+  width:44px;height:44px;background:rgba(200,151,58,.15);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.kontak-card-label{font-size:.7rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.kontak-card-val{font-size:.95rem;color:#fff;font-weight:500;line-height:1.5}
+
+.kontak-form-box{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius);padding:36px;
+}
+.kontak-form-box h3{
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+  color:#fff;margin-bottom:6px;
+}
+.kontak-form-box p{font-size:.88rem;color:rgba(255,255,255,.5);margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:6px;letter-spacing:.3px}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  padding:12px 16px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;
+  transition:all .3s;outline:none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:rgba(255,255,255,.3)}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--gold);background:rgba(255,255,255,.1);
+  box-shadow:0 0 0 3px rgba(200,151,58,.15);
+}
+.form-group select{color:rgba(255,255,255,.7);appearance:none;cursor:pointer}
+.form-group select option{background:#1a2e1a;color:#fff}
+.form-group textarea{resize:vertical;min-height:100px}
+.btn-submit{
+  width:100%;background:var(--gold);color:#000;font-weight:700;
+  font-size:.95rem;padding:14px;border-radius:50px;border:none;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-submit:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,151,58,.4)}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer{
+  background:#070F08;
+  padding:48px 24px 24px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.footer-inner{max-width:1180px;margin:0 auto}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;
+  padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.footer-brand p{font-size:.88rem;color:rgba(255,255,255,.4);line-height:1.7;margin-top:14px;max-width:320px}
+.footer-col h5{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:.85rem;color:rgba(255,255,255,.4);text-decoration:none;transition:color .3s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:24px;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.25)}
+.footer-social{display:flex;gap:12px}
+.social-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.5);font-size:.85rem;
+  text-decoration:none;transition:all .3s;
+}
+.social-btn:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* ── WA FLOAT ────────────────────────────────────────────── */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  background:#25D366;color:#fff;
+  width:58px;height:58px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;box-shadow:0 8px 28px rgba(37,211,102,.4);
+  text-decoration:none;transition:all .3s;
+  animation:pulse 2.5s infinite;
+}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 12px 36px rgba(37,211,102,.5)}
+
+/* ── VISI MISI SECTION ───────────────────────────────────── */
+.visimisi-section{
+  padding:100px 24px;
+  background:var(--cream);
+}
+.visimisi-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:52px;
+}
+.vm-card{
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--divider);
+}
+.vm-card-header{
+  padding:24px 28px;display:flex;align-items:center;gap:14px;
+}
+.vm-card-header.visi{background:var(--green)}
+.vm-card-header.misi{background:var(--brown)}
+.vm-card-icon{font-size:1.6rem}
+.vm-card-header h3{font-size:1.1rem;font-weight:700;color:#fff}
+.vm-card-body{background:#fff;padding:24px 28px}
+.vm-card-body p{font-size:.92rem;color:var(--text);line-height:1.75}
+.misi-item{
+  display:flex;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--divider);font-size:.9rem;color:var(--text);line-height:1.6;
+}
+.misi-item:last-child{border-bottom:none}
+.misi-dot{
+  width:22px;height:22px;border-radius:50%;background:var(--green-pale);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;color:var(--green);flex-shrink:0;margin-top:2px;font-weight:700;
+}
+
+/* ── MOBILE ──────────────────────────────────────────────── */
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:var(--cream);padding:100px 24px 40px;
+  flex-direction:column;gap:28px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1.1rem;font-weight:500;color:var(--text);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--divider)}
+.mobile-menu-close{
+  position:absolute;top:24px;right:24px;
+  background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text);
+}
+
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero-visual{max-width:400px;margin:0 auto}
+  .hero-card-float.f1,.hero-card-float.f2{display:none}
+  .hero-stats{justify-content:center}
+  .hero-actions{justify-content:center}
+  .kontak-inner{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .visimisi-inner{grid-template-columns:1fr}
+  .proses-grid::before{display:none}
+}
+@media(max-width:600px){
+  .hero{padding:100px 20px 60px}
+  .tim-grid,.layanan-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .keunggulan-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── WA FLOATING BUTTON ─────────────────────────────────── -->
+<a href="https://wa.me/6281292935998" target="_blank" class="wa-float" title="Chat WhatsApp">💬</a>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <img src="LOGO_KONSULTAN_PERTANAHAN.jpeg" alt="Logo Konsultan Pertanahan" class="nav-logo-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.fontSize='1.1rem'">
+      <div>
+        <span class="nav-logo-text">Konsultan <span>Pertanahan</span></span>        
+        <span class="nav-logo-sub">Perizinan · Sengketa · Izin Usaha & Tambang</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#tim">Tim Ahli</a></li>
+      <li><a href="#klien">Klien</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <a href="https://wa.me/6281292935998" class="nav-cta" target="_blank">Konsultasi Gratis</a>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ─────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+  <a href="#tentang" onclick="toggleMenu()">Tentang Kami</a>
+  <a href="#layanan" onclick="toggleMenu()">Layanan</a>
+  <a href="#tim" onclick="toggleMenu()">Tim Ahli</a>
+  <a href="#visimisi" onclick="toggleMenu()">Visi & Misi</a>
+  <a href="#klien" onclick="toggleMenu()">Klien</a>
+  <a href="#kontak" onclick="toggleMenu()">Kontak</a>
+  <a href="https://wa.me/6281292935998" target="_blank" class="btn-primary">💬 Chat WhatsApp</a>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <!-- Left -->
+    <div>
+      <div class="hero-badge">✦ Konsultan Profesional Pertanahan</div>
+      <h1>Solusi Tuntas<br><em>Legalitas Tanah</em><br>& Perizinan Usaha</h1>
+      <p class="hero-desc">
+        Konsultan Pertanahan hadir sebagai mitra terpercaya untuk individu, UMKM, developer, dan korporasi dalam mengurus seluruh kebutuhan pertanahan, perizinan OSS, PBG, hingga izin tambang — <strong>transparan, akuntabel, dan solutif</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/6281292935998" target="_blank" class="btn-primary">💬 Konsultasi Gratis</a>
+        <a href="#layanan" class="btn-outline">Lihat Layanan →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="20">0</span>
+          <div class="stat-label">Tahun Pengalaman+</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="500">0</span>
+          <div class="stat-label">Klien Terlayani+</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="98">0</span>
+          <div class="stat-label">% Tingkat Sukses</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="30">0</span>
+          <div class="stat-label">Jenis Izin+</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right -->
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <img src="LOGO_KONSULTAN_PERTANAHAN.jpeg" alt="Konsultan Pertanahan" class="hero-logo-big"
+             onerror="this.outerHTML='<div style=\'text-align:center;font-size:3rem;margin-bottom:20px\'>🏡</div>'">
+        <div class="hero-card-title">Konsultan Pertanahan</div>
+        <div class="hero-card-sub">Perizinan · Sengketa · Izin Usaha & Tambang</div>
+        <div class="service-pills">
+          <span class="pill">🏡 Konsultan Pertanahan</span>
+          <span class="pill">📋 Izin OSS</span>
+          <span class="pill gold">⛏ Izin Tambang</span>
+          <span class="pill">🏗 PBG</span>
+          <span class="pill gold">⚖ Sengketa</span>
+          <span class="pill">📍 Jabodetabek</span>
+        </div>
+      </div>
+      <div class="hero-card-float f1">
+        <span class="dot"></span> Konsultasi Gratis ✓
+      </div>
+      <div class="hero-card-float f2">
+        📍 Bogor · Jakarta · Nasional
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TENTANG KAMI ────────────────────────────────────────── -->
+<section id="tentang" style="padding:100px 24px;background:#fff;border-top:1px solid var(--divider)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+      <div class="reveal">
+        <div class="section-label">Tentang Kami</div>
+        <h2 class="section-title">Kenapa Disebut<br><em class="text-gold">"Konsultan"</em> Pertanahan?</h2>
+        <p style="color:var(--muted);line-height:1.8;font-size:.97rem;margin-bottom:20px">
+          Konsultan Pertanahan adalah konsultan profesional yang lahir dari kebutuhan akan layanan legalitas pertanahan dan perizinan usaha yang <strong>transparan, akuntabel, dan solutif</strong>. Berpusat di Bogor, kami melayani kebutuhan strategis di wilayah Jabodetabek hingga skala nasional.
+        </p>
+        <p style="color:var(--muted);line-height:1.8;font-size:.97rem;margin-bottom:32px">
+          Filosofi <strong>"Konsultan"</strong> mencerminkan komitmen kami untuk memberikan layanan yang presisi — kami tidak sekadar mengurus dokumen, kami melakukan <em>diagnosa mendalam</em> terhadap setiap kasus, memetakan risiko hukum, dan memberikan <em>resep solusi</em> paling efisien bagi klien.
+        </p>
+        <a href="#kontak" class="btn-primary">Konsultasi Sekarang →</a>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="background:var(--green);border-radius:var(--radius);padding:28px;color:#fff;grid-column:1/-1">
+            <div style="font-size:2rem;margin-bottom:10px">🏛</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.6);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Pilar Birokrasi</div>
+            <div style="font-weight:600;font-size:.95rem">35 Tahun Pengalaman di ATR/BPN</div>
+          </div>
+          <div style="background:var(--brown);border-radius:var(--radius);padding:28px;color:#fff">
+            <div style="font-size:2rem;margin-bottom:10px">⚡</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.6);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Eksekusi Lapangan</div>
+            <div style="font-weight:600;font-size:.95rem">20 Tahun di Pembebasan Lahan</div>
+          </div>
+          <div style="background:var(--gold-pale);border-radius:var(--radius);padding:28px;border:1px solid rgba(200,151,58,.2)">
+            <div style="font-size:2rem;margin-bottom:10px">⚖️</div>
+            <div style="font-size:.8rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Hukum & Advokasi</div>
+            <div style="font-weight:600;font-size:.95rem;color:var(--brown)">Litigasi & Non-Litigasi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LAYANAN ─────────────────────────────────────────────── -->
+<section id="layanan" class="layanan-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Layanan Unggulan</div>
+      <h2 class="section-title">Solusi Satu Pintu<br><em class="text-gold">Semua Kebutuhan Perizinan</em></h2>
+      <p class="section-desc">Dari sertifikat tanah hingga izin tambang — kami menangani A sampai Z dengan standar profesional tertinggi.</p>
+    </div>
+    <div class="layanan-grid">
+
+      <div class="layanan-card reveal reveal-delay-1">
+        <div class="layanan-icon">🏡</div>
+        <h3>Konsultan Pertanahan</h3>
+        <p>Pengurusan seluruh administrasi pertanahan dengan dukungan keahlian internal eks-ATR/BPN 35 tahun.</p>
+        <ul class="layanan-list">
+          <li>Permohonan SHM & SHGB</li>
+          <li>Permohonan/Perpanjangan HGU & HPL</li>
+          <li>Balik Nama Sertifikat</li>
+          <li>Pemecahan Induk & Massal</li>
+          <li>Peningkatan Hak & Warisan</li>
+          <li>Sengketa Lahan</li>
+        </ul>
+      </div>
+
+      <div class="layanan-card reveal reveal-delay-2">
+        <div class="layanan-icon">🏗</div>
+        <h3>PBG & Perizinan Bangunan</h3>
+        <p>Pengurusan Persetujuan Bangunan Gedung (pengganti IMB) sesuai PP No. 16 Tahun 2021.</p>
+        <ul class="layanan-list">
+          <li>PBG Gedung Hunian</li>
+          <li>PBG Gedung Non Hunian</li>
+          <li>PBG Gedung Khusus</li>
+          <li>SLF (Sertifikat Laik Fungsi)</li>
+          <li>PKKPR Berusaha & Non Berusaha</li>
+          <li>Pertimbangan Teknis</li>
+        </ul>
+      </div>
+
+      <div class="layanan-card reveal reveal-delay-3">
+        <div class="layanan-icon">🏢</div>
+        <h3>Perizinan OSS & Korporasi</h3>
+        <p>Perizinan usaha digital terintegrasi dan proyek strategis pembebasan lahan skala besar.</p>
+        <ul class="layanan-list">
+          <li>NIB & Sertifikat Standar OSS RBA</li>
+          <li>Pendirian PT, CV, PT Perorangan</li>
+          <li>Izin Lokasi & Lingkungan</li>
+          <li>Land Acquisition (Pembebasan Lahan)</li>
+          <li>Legal Due Diligence (LDD)</li>
+          <li>Pengembangan Perumahan End-to-End</li>
+        </ul>
+      </div>
+
+      <div class="layanan-card reveal reveal-delay-1">
+        <div class="layanan-icon">⛏</div>
+        <h3>Perizinan Tambang</h3>
+        <p>Pengurusan izin pertambangan mineral dan batubara dari awal hingga tambang siap beroperasi.</p>
+        <ul class="layanan-list">
+          <li>WIUP (Wilayah IUP)</li>
+          <li>IUP Eksplorasi</li>
+          <li>IUP Operasi Produksi</li>
+          <li>AMDAL / UKL-UPL</li>
+          <li>Reklamasi & Pascatambang</li>
+          <li>Koordinasi Kementerian ESDM</li>
+        </ul>
+      </div>
+
+      <div class="layanan-card reveal reveal-delay-2">
+        <div class="layanan-icon">⚖</div>
+        <h3>Advokasi & Sengketa</h3>
+        <p>Perlindungan hukum menyeluruh untuk aset tanah Anda dari ancaman sengketa dan mafia tanah.</p>
+        <ul class="layanan-list">
+          <li>Litigasi Sengketa Kepemilikan</li>
+          <li>Pembelaan Hukum Pidana Tanah</li>
+          <li>Mediasi & Non-Litigasi</li>
+          <li>Legal Opinion Aset & Investasi</li>
+          <li>Sengketa Waris</li>
+          <li>Pemalsuan Dokumen</li>
+        </ul>
+      </div>
+
+      <div class="layanan-card reveal reveal-delay-3" style="background:linear-gradient(135deg,var(--green),#0D3B10);border-color:transparent">
+        <div class="layanan-icon" style="background:rgba(255,255,255,.15)">🎯</div>
+        <h3 style="color:#fff">Konsultasi Gratis</h3>
+        <p style="color:rgba(255,255,255,.65)">Diagnosa awal masalah pertanahan Anda — tanpa biaya, tanpa kewajiban lanjut.</p>
+        <ul class="layanan-list" style="margin-bottom:24px">
+          <li style="color:rgba(255,255,255,.8)">Analisis dokumen awal</li>
+          <li style="color:rgba(255,255,255,.8)">Identifikasi risiko hukum</li>
+          <li style="color:rgba(255,255,255,.8)">Rekomendasi solusi terbaik</li>
+          <li style="color:rgba(255,255,255,.8)">Estimasi biaya transparan</li>
+        </ul>
+        <a href="https://wa.me/6281292935998" target="_blank" class="btn-primary" style="background:var(--gold);color:#000;margin-top:auto">💬 Mulai Konsultasi</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── KEUNGGULAN ──────────────────────────────────────────── -->
+<section class="keunggulan-section">
+  <div class="container keunggulan-inner">
+    <div class="reveal">
+      <div class="section-label">Keunggulan Kami</div>
+      <h2 class="section-title">Mengapa Memilih<br>Konsultan Pertanahan?</h2>
+      <p class="section-desc">Kami bukan sekadar biro jasa. Kami adalah mitra strategis yang berkomitmen pada hasil dan kepercayaan jangka panjang.</p>
+    </div>
+    <div class="keunggulan-grid">
+      <div class="keunggulan-item reveal reveal-delay-1">
+        <div class="keunggulan-num">01</div>
+        <h4>Pendekatan Diagnostik</h4>
+        <p>Seperti klinik medis — kami analisis akar masalah dulu sebelum memberikan solusi, bukan asal urus dokumen.</p>
+      </div>
+      <div class="keunggulan-item reveal reveal-delay-2">
+        <div class="keunggulan-num">02</div>
+        <h4>Transparansi Penuh</h4>
+        <p>Semua biaya jasa dan PNBP diinformasikan sejak awal konsultasi. Tidak ada biaya siluman atau kejutan di tengah proses.</p>
+      </div>
+      <div class="keunggulan-item reveal reveal-delay-3">
+        <div class="keunggulan-num">03</div>
+        <h4>Pengalaman Nyata</h4>
+        <p>Tim dipimpin oleh purnatugas ATR/BPN 35 tahun dan praktisi lapangan 20 tahun — bukan teori semata.</p>
+      </div>
+      <div class="keunggulan-item reveal reveal-delay-4">
+        <div class="keunggulan-num">04</div>
+        <h4>Efisiensi Digital</h4>
+        <p>Pemantauan progres secara digital dengan laporan berkala. Klien sibuk tetap dapat update tanpa harus datang ke kantor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TIM ────────────────────────────────────────────────── -->
+<section id="tim" class="tim-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 0">
+      <div class="section-label" style="justify-content:center">Tim Pendiri</div>
+      <h2 class="section-title">Sosok di Balik<br><em class="text-gold">Konsultan Pertanahan</em></h2>
+      <p class="section-desc" style="margin:0 auto">Sinergi dua dekade lebih pengalaman kolektif di bidang pertanahan, perizinan, dan hukum agraria Indonesia.</p>
+    </div>
+    <div class="tim-grid" style="margin-top:52px">
+
+      <div class="tim-card reveal reveal-delay-1">
+        <div class="tim-card-header">
+          <div class="tim-avatar">👨‍💼</div>
+          <div>
+            <div class="tim-name">Andriansyah Setiawan, SP</div>
+            <div class="tim-role">Founder & Konsultan Utama Strategis</div>
+            <div class="tim-role" style="color:rgba(255,255,255,.5);font-size:.72rem">Pertanahan · Perizinan · Pertambangan</div>
+            <span class="tim-years">~20 Tahun Pengalaman</span>
+          </div>
+        </div>
+        <div class="tim-card-body">
+          <div class="tim-tagline">"Dua Dekade Navigasi Strategis: Dari Pembebasan Lahan hingga Operasional Pertambangan"</div>
+          <div class="tim-skills">
+            <div class="tim-skill">Spesialis Pembebasan Lahan (Land Acquisition) skala besar</div>
+            <div class="tim-skill">Pengembangan kawasan perumahan end-to-end</div>
+            <div class="tim-skill">Konsultasi perizinan tambang A sampai Z</div>
+            <div class="tim-skill">Pakar Digital Licensing OSS RBA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tim-card reveal reveal-delay-2">
+        <div class="tim-card-header" style="background:linear-gradient(135deg,#2E7D32,#1B5E20)">
+          <div class="tim-avatar">👨‍⚖️</div>
+          <div>
+            <div class="tim-name">Taufik Haryono, A.Ptnh., M.H.</div>
+            <div class="tim-role">Founder & Konsultan Utama Perizinan</div>
+            <div class="tim-role" style="color:rgba(255,255,255,.5);font-size:.72rem">Purnatugas Senior ATR/BPN</div>
+            <span class="tim-years">35 Tahun Masa Bakti BPN</span>
+          </div>
+        </div>
+        <div class="tim-card-body">
+          <div class="tim-tagline">"35 Tahun Dedikasi: Menguasai Seluk-Beluk Pertanahan dari Akar Hingga Pucuk"</div>
+          <div class="tim-skills">
+            <div class="tim-skill">Ahli Pertanahan (A.Ptnh.) + Magister Hukum (M.H.)</div>
+            <div class="tim-skill">Kepala Seksi Penataan & Pemberdayaan ATR/BPN (1989–2024)</div>
+            <div class="tim-skill">Navigasi birokrasi BPN & tata ruang agraria</div>
+            <div class="tim-skill">Legalitas agraria kompleks & penyelesaian sengketa administrasi</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── VISI & MISI ─────────────────────────────────────────── -->
+<section id="visimisi" class="visimisi-section" style="border-top:1px solid var(--divider)">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Arah & Tujuan</div>
+      <h2 class="section-title">Visi & Misi</h2>
+    </div>
+    <div class="visimisi-inner">
+      <div class="vm-card reveal reveal-delay-1">
+        <div class="vm-card-header visi">
+          <span class="vm-card-icon">🎯</span>
+          <h3>Visi</h3>
+        </div>
+        <div class="vm-card-body">
+          <p>Menjadi <strong>pusat konsultasi legalitas pertanahan dan perizinan usaha yang paling tepercaya dan solutif</strong> di Indonesia.</p>
+        </div>
+      </div>
+      <div class="vm-card reveal reveal-delay-2">
+        <div class="vm-card-header misi">
+          <span class="vm-card-icon">🚀</span>
+          <h3>Misi</h3>
+        </div>
+        <div class="vm-card-body">
+          <div class="misi-item">
+            <div class="misi-dot">1</div>
+            Memberikan edukasi dan pendampingan hukum yang transparan kepada masyarakat.
+          </div>
+          <div class="misi-item">
+            <div class="misi-dot">2</div>
+            Mempercepat proses legalitas aset dan izin usaha melalui pemanfaatan teknologi digital.
+          </div>
+          <div class="misi-item">
+            <div class="misi-dot">3</div>
+            Menghilangkan hambatan birokrasi melalui prosedur kerja yang sistematis dan akuntabel.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROSES ──────────────────────────────────────────────── -->
+<section class="proses-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Alur Kerja</div>
+      <h2 class="section-title">Proses Mudah,<br><em class="text-gold">4 Langkah Saja</em></h2>
+    </div>
+    <div class="proses-grid">
+      <div class="proses-step reveal reveal-delay-1">
+        <div class="proses-num">01</div>
+        <h4>Konsultasi & Diagnosa</h4>
+        <p>Sesi awal untuk memahami kebutuhan dan memeriksa dokumen yang ada. Gratis tanpa syarat.</p>
+      </div>
+      <div class="proses-step reveal reveal-delay-2">
+        <div class="proses-num">02</div>
+        <h4>Penawaran Resmi</h4>
+        <p>Rincian pekerjaan, estimasi waktu, dan biaya disampaikan secara transparan sebelum mulai.</p>
+      </div>
+      <div class="proses-step reveal reveal-delay-3">
+        <div class="proses-num">03</div>
+        <h4>Eksekusi & Update</h4>
+        <p>Proses pengurusan ke BPN / DPMPTSP / ESDM dengan laporan berkala kepada klien.</p>
+      </div>
+      <div class="proses-step reveal reveal-delay-4">
+        <div class="proses-num">04</div>
+        <h4>Serah Terima ✅</h4>
+        <p>Dokumen legal diserahkan dalam kondisi lengkap dan sah secara hukum. Aset Anda aman.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KLIEN ───────────────────────────────────────────────── -->
+<section id="klien" class="klien-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Kepercayaan Klien</div>
+      <h2 class="section-title">Dipercaya oleh<br><em style="color:var(--brown)">Perusahaan Terkemuka</em></h2>
+      <p class="section-desc" style="margin:12px auto 0;text-align:center">Bergabung bersama ratusan klien yang telah mempercayakan urusan pertanahan dan perizinan mereka kepada kami.</p>
+    </div>
+  </div>
+  <div class="klien-scroll" style="margin-top:40px">
+    <div class="klien-track" id="klienTrack">
+      <!-- duplicated for infinite scroll -->
+      <div class="klien-chip">PT. Prabu Jayadewata</div>
+      <div class="klien-chip">PT. Sari Gaperi</div>
+      <div class="klien-chip">PT. Global Satyamitra Mandiri</div>
+      <div class="klien-chip">PT. Pancasona</div>
+      <div class="klien-chip">PT. Woodlands Propertindo Group</div>
+      <div class="klien-chip">BPRS HIK Pusat</div>
+      <div class="klien-chip">BPRS HIK Insancita</div>
+      <div class="klien-chip">BPRS HIK Cikarang</div>
+      <div class="klien-chip">PT. Sari Seg</div>
+      <div class="klien-chip">PT. Zoya Hougan Lestari</div>
+      <!-- duplicate -->
+      <div class="klien-chip">PT. Prabu Jayadewata</div>
+      <div class="klien-chip">PT. Sari Gaperi</div>
+      <div class="klien-chip">PT. Global Satyamitra Mandiri</div>
+      <div class="klien-chip">PT. Pancasona</div>
+      <div class="klien-chip">PT. Woodlands Propertindo Group</div>
+      <div class="klien-chip">BPRS HIK Pusat</div>
+      <div class="klien-chip">BPRS HIK Insancita</div>
+      <div class="klien-chip">BPRS HIK Cikarang</div>
+      <div class="klien-chip">PT. Sari Seg</div>
+      <div class="klien-chip">PT. Zoya Hougan Lestari</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KONTAK ──────────────────────────────────────────────── -->
+<section id="kontak" class="kontak-section">
+  <div class="container">
+    <div class="kontak-inner">
+      <!-- Left: Info -->
+      <div class="reveal">
+        <div class="section-label">Hubungi Kami</div>
+        <h2 class="section-title">Siap Membantu<br><em style="color:var(--gold)">Anda Sekarang</em></h2>
+        <p class="section-desc">Konsultasi pertama <strong style="color:var(--gold)">GRATIS</strong> — hubungi kami via WhatsApp, telepon, atau kunjungi kantor kami.</p>
+        <div class="kontak-cards">
+          <div class="kontak-card">
+            <div class="kontak-card-icon">🏢</div>
+            <div>
+              <div class="kontak-card-label">Kantor</div>
+              <div class="kontak-card-val">Jl. Raya Wangun No. 10 RT 001 RW 004,<br>Kel. Sindangsari, Kec. Bogor Timur,<br>Kota Bogor – Jawa Barat 16146</div>
+            </div>
+          </div>
+          <div class="kontak-card">
+            <div class="kontak-card-icon">📱</div>
+            <div>
+              <div class="kontak-card-label">WhatsApp / Telepon</div>
+              <div class="kontak-card-val">0812 9293 5998<br>0877 3165 5758</div>
+            </div>
+          </div>
+          <div class="kontak-card">
+            <div class="kontak-card-icon">📍</div>
+            <div>
+              <div class="kontak-card-label">Wilayah Layanan</div>
+              <div class="kontak-card-val">Bogor · Jakarta · Depok · Tangerang · Bekasi<br><span style="color:var(--gold);font-size:.85rem">& Seluruh Indonesia</span></div>
+            </div>
+          </div>
+          <div class="kontak-card">
+            <div class="kontak-card-icon">📲</div>
+            <div>
+              <div class="kontak-card-label">Media Sosial</div>
+              <div class="kontak-card-val">@konsultanpertanahan.id</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Form -->
+      <div class="reveal reveal-delay-2">
+        <div class="kontak-form-box">
+          <h3>Kirim Pesan</h3>
+          <p>Isi form di bawah dan tim kami akan menghubungi Anda dalam 1×24 jam.</p>
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" placeholder="Masukkan nama Anda">
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp</label>
+            <input type="tel" placeholder="Contoh: 08123456789">
+          </div>
+          <div class="form-group">
+            <label>Kebutuhan Layanan</label>
+            <select>
+              <option value="" disabled selected>Pilih jenis layanan</option>
+              <option>Konsultan Pertanahan (SHM, SHGB, HGU, HPL)</option>
+              <option>PBG & Perizinan Bangunan</option>
+              <option>Perizinan OSS & Usaha</option>
+              <option>Perizinan Tambang (IUP, IUPK)</option>
+              <option>Advokasi & Sengketa Tanah</option>
+              <option>Lainnya / Konsultasi Umum</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Deskripsi Singkat</label>
+            <textarea placeholder="Ceritakan kebutuhan atau masalah Anda secara singkat..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitForm()">
+            💬 Kirim via WhatsApp →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" style="margin-bottom:12px;display:flex">
+          <img src="LOGO_KONSULTAN_PERTANAHAN.jpeg" alt="Logo" class="nav-logo-img" onerror="this.style.display='none'">
+          <div>
+            <span class="nav-logo-text" style="color:#fff">Konsultan <span>Pertanahan</span></span>
+            <span class="nav-logo-sub" style="color:rgba(255,255,255,.4)">Perizinan · Sengketa · Izin Usaha & Tambang</span>
+          </div>
+        </a>
+        <p>"Solusi Tuntas Legalitas Pertanahan & Perizinan Usaha" — Bogor, Jabodetabek & Nasional</p>
+      </div>
+      <div class="footer-col">
+        <h5>Layanan</h5>
+        <ul>
+          <li><a href="#layanan">Konsultan Pertanahan</a></li>
+          <li><a href="#layanan">PBG & Perizinan Bangunan</a></li>
+          <li><a href="#layanan">Perizinan OSS</a></li>
+          <li><a href="#layanan">Izin Tambang</a></li>
+          <li><a href="#layanan">Advokasi & Sengketa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Perusahaan</h5>
+        <ul>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#tim">Tim Ahli</a></li>
+          <li><a href="#visimisi">Visi & Misi</a></li>
+          <li><a href="#klien">Klien Kami</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Konsultan Pertanahan — Hak Cipta Dilindungi. Jl. Raya Wangun No. 10, Bogor.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/6281292935998" target="_blank" class="social-btn">💬</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── JS ─────────────────────────────────────────────────── -->
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// Mobile menu
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCounter(el, target, suffix='') {
+  let start = 0;
+  const duration = 1800;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target + suffix;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(start) + suffix;
+    }
+  }, 16);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.stat-num').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.parentElement.querySelector('.stat-label').textContent.includes('%') ? '' : '';
+        animateCounter(el, target);
+      });
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsSection = document.querySelector('.hero-stats');
+if (statsSection) statsObserver.observe(statsSection);
+
+// WhatsApp form submission
+function submitForm() {
+  const name = document.querySelector('input[type="text"]').value || 'Tidak disebutkan';
+  const phone = document.querySelector('input[type="tel"]').value || 'Tidak disebutkan';
+  const service = document.querySelector('select').value || 'Konsultasi Umum';
+  const desc = document.querySelector('textarea').value || '-';
+
+  const msg = encodeURIComponent(
+    `Halo Konsultan Pertanahan 👋\n\n` +
+    `*Nama:* ${name}\n` +
+    `*No. WA:* ${phone}\n` +
+    `*Layanan:* ${service}\n` +
+    `*Kebutuhan:*\n${desc}\n\n` +
+    `Mohon informasi lebih lanjut. Terima kasih!`
+  );
+  window.open(`https://wa.me/6281292935998?text=${msg}`, '_blank');
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
